@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{layout/base :: head('Something went wrong')}"></head>
+<body>
+<header th:replace="~{layout/base :: navbar}"></header>
+<main class="container">
+    <div th:replace="~{layout/base :: alerts}"></div>
+    <section class="hero"><h1>Something went wrong</h1><p>We could not complete your request. Please try again in a moment.</p>
+        <a class="button" th:href="@{/}">Back to Smart Campus</a></section>
+</main>
+<footer th:replace="~{layout/base :: footer}"></footer>
+</body>
+</html>

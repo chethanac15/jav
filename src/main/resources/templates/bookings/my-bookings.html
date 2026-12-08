@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{layout/base :: head('My bookings')}"></head>
+<body>
+<header th:replace="~{layout/base :: navbar}"></header>
+<main class="container">
+    <div th:replace="~{layout/base :: alerts}"></div>
+    <div class="page-heading split"><h1>My bookings</h1><a class="button" th:href="@{/bookings/new}">New booking</a></div>
+    <nav class="tabs" aria-label="Booking history">
+        <a th:each="option : ${ {'upcoming', 'past', 'all'} }"
+           th:href="@{/bookings/mine(tab=${option})}" th:attr="aria-current=${option == tab ? 'page' : null}"
+           th:text="${#strings.capitalize(option)}"></a>
+    </nav>
+    <p class="empty" th:if="${#lists.isEmpty(bookings)}">No bookings in this view.</p>
+    <div class="table-wrap" th:unless="${#lists.isEmpty(bookings)}"><table>
+        <thead><tr><th>Facility</th><th>Date and time</th><th>Purpose</th><th>Status</th><th>Action</th></tr></thead>
+        <tbody><tr th:each="b : ${bookings}">
+            <td th:text="${b.facility.name}"></td>
+            <td><span th:text="${b.bookingDate}"></span><br><span th:text="|${b.startTime}–${b.endTime}|"></span></td>
+            <td th:text="${b.purpose}"></td>
+            <td><span class="badge" th:classappend="${b.status.name()}" th:text="${b.status}"></span>
+                <p th:if="${b.rejectionReason}" th:text="${b.rejectionReason}"></p></td>
+            <td><form th:if="${b.cancellable}" th:action="@{/bookings/{id}/cancel(id=${b.id})}" method="post">
+                <button class="secondary" type="submit">Cancel</button></form></td>
+        </tr></tbody>
+    </table></div>
+</main>
+<footer th:replace="~{layout/base :: footer}"></footer>
+</body>
+</html>

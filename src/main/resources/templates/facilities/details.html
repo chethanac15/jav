@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{layout/base :: head('Details')}"></head>
+<body>
+<header th:replace="~{layout/base :: navbar}"></header>
+<main class="container">
+    <div th:replace="~{layout/base :: alerts}"></div>
+    <a class="back" th:href="@{/facilities}">← All facilities</a>
+    <section class="panel facility-summary">
+        <div><p class="eyebrow" th:text="${facility.type.label}"></p>
+        <h1 th:text="${facility.name}"></h1>
+        <p th:text="${facility.description}"></p>
+        <p th:text="|${facility.location} · Floor ${facility.floor} · Capacity ${facility.capacity}|"></p>
+        <p th:if="${facility.amenities != null and !facility.amenities.isBlank()}" th:text="|Amenities: ${facility.amenities}|"></p>
+        <p th:unless="${bookable}" th:text="${facility.active ? 'Booking access depends on your account role.' : 'This facility is inactive.'}"></p></div>
+        <a class="button" th:if="${bookable}" th:href="@{/bookings/new(facilityId=${facility.id})}">Book this facility</a>
+    </section>
+    <section class="panel calendar-panel">
+        <div class="calendar-heading"><h2>Booking calendar</h2>
+            <label class="inline"><input type="checkbox" id="show-rejected"> Show rejected</label></div>
+        <div class="legend"><span class="badge APPROVED">Approved</span><span class="badge PENDING">Pending</span><span class="badge REJECTED">Rejected</span></div>
+        <p id="calendar-error" class="alert error" role="alert" hidden></p>
+        <div id="calendar"
+            th:data-events="@{/api/facilities/{id}/events(id=${facility.id})}"
+            th:data-booking="${bookable} ? @{/bookings/new(facilityId=${facility.id})} : ''"
+            th:data-open="${hours.openTime()}" th:data-close="${hours.closeTime()}"
+            th:data-minutes="${hours.minMinutes()}"></div>
+    </section>
+    <script defer src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.15/index.global.min.js"></script>
+    <script defer th:src="@{/js/calendar.js}"></script>
+</main>
+<footer th:replace="~{layout/base :: footer}"></footer>
+</body>
+</html>

@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{layout/base :: head('Admin dashboard')}"></head>
+<body>
+<header th:replace="~{layout/base :: navbar}"></header>
+<main class="container">
+    <div th:replace="~{layout/base :: alerts}"></div>
+    <section class="hero">
+        <p class="eyebrow">Administration</p>
+        <h1>Campus overview</h1>
+        <div class="actions"><a class="button" th:href="@{/admin/bookings}">Review bookings</a>
+            <a class="button secondary" th:href="@{/admin/facilities}">Manage facilities</a></div>
+    </section>
+    <dl class="card-grid metrics">
+        <div class="panel" th:each="metric : ${metrics}"><dt th:text="${metric.key}"></dt><dd th:text="${metric.value}"></dd></div>
+    </dl>
+</main>
+<footer th:replace="~{layout/base :: footer}"></footer>
+</body>
+</html>

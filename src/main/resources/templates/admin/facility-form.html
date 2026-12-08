@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{layout/base :: head('Facility editor')}"></head>
+<body>
+<header th:replace="~{layout/base :: navbar}"></header>
+<main class="container">
+    <div th:replace="~{layout/base :: alerts}"></div>
+    <a class="back" th:href="@{/admin/facilities}">← Manage facilities</a>
+    <section class="panel form-panel">
+    <h1 th:text="${editId == null ? 'Add facility' : 'Edit facility'}"></h1>
+    <form class="form-stack" th:action="${editId == null} ? @{/admin/facilities} : @{/admin/facilities/{id}(id=${editId})}"
+          th:object="${facility}" method="post">
+        <p class="alert error" role="alert" th:each="message : ${#fields.globalErrors()}" th:text="${message}"></p>
+        <label>Facility name<input type="text" th:field="*{name}" maxlength="120" required>
+            <span class="field-error" th:errors="*{name}"></span></label>
+        <label>Type <select th:field="*{type}" required><option value="">Choose a type</option>
+            <option th:each="item : ${types}" th:value="${item}" th:text="${item.label}"></option>
+        </select><span class="field-error" th:errors="*{type}"></span></label>
+        <div class="form-row">
+        <label>Capacity<input type="number" th:field="*{capacity}" min="1" required>
+            <span class="field-error" th:errors="*{capacity}"></span></label>
+        <label>Floor<input type="number" th:field="*{floor}" required>
+            <span class="field-error" th:errors="*{floor}"></span></label>
+        </div>
+        <label>Building or location<input type="text" th:field="*{location}" maxlength="120" required>
+            <span class="field-error" th:errors="*{location}"></span></label>
+        <label>Description <textarea th:field="*{description}" maxlength="2000" rows="3"></textarea>
+            <span class="field-error" th:errors="*{description}"></span></label>
+        <label>Amenities<input type="text" th:field="*{amenities}" maxlength="500">
+            <span class="field-error" th:errors="*{amenities}"></span></label>
+        <fieldset><legend>Allowed booking roles</legend>
+            <label class="inline" th:each="r : ${roles}">
+                <input type="checkbox" th:field="*{allowedRoles}" th:value="${r}">
+                <span th:text="${r.name() == 'STUDENT' ? 'Student' : 'Faculty'}"></span>
+            </label><span class="field-error" th:errors="*{allowedRoles}"></span>
+        </fieldset>
+        <label class="inline"><input type="checkbox" th:field="*{active}"> Active</label>
+        <button type="submit">Save facility</button>
+    </form>
+    </section>
+</main>
+<footer th:replace="~{layout/base :: footer}"></footer>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{layout/base :: head('New')}"></head>
+<body>
+<header th:replace="~{layout/base :: navbar}"></header>
+<main class="container">
+    <div th:replace="~{layout/base :: alerts}"></div>
+    <section class="panel form-panel">
+    <h1>Request a booking</h1>
+    <p th:text="|Operating hours ${hours.openTime()}–${hours.closeTime()} · ${hours.minMinutes()} minutes to ${hours.maxHours()} hours|"></p>
+    <div class="alert warning" th:if="${clash}" role="alert">
+        <p th:text="${clash}"></p>
+        <p th:if="${suggestion}" th:text="|Next available slot: ${suggestion.date()} · ${suggestion.startTime()}–${suggestion.endTime()}|"></p>
+        <p th:unless="${suggestion}">No matching slot was found in the next 14 days.</p>
+        <button type="submit" form="booking-form" id="use-slot" th:if="${suggestion}"
+            th:data-date="${suggestion.date()}" th:data-start="${suggestion.startTime()}" th:data-end="${suggestion.endTime()}">Book this slot</button>
+    </div>
+    <p class="empty" th:if="${#lists.isEmpty(facilities)}">There are no active facilities available for your role.</p>
+    <form id="booking-form" class="form-stack" th:action="@{/bookings}" th:object="${booking}" method="post">
+        <p class="alert error" role="alert" th:each="message : ${#fields.globalErrors()}" th:text="${message}"></p>
+        <label>Facility <select th:field="*{facilityId}" required>
+            <option value="">Choose a facility</option>
+            <option th:each="f : ${facilities}" th:value="${f.id}" th:text="${f.name + ' · capacity ' + f.capacity}"></option>
+        </select><span class="field-error" th:errors="*{facilityId}"></span></label>
+        <label>Booking date<input type="date" th:field="*{bookingDate}" required>
+            <span class="field-error" th:errors="*{bookingDate}"></span></label>
+        <div class="form-row">
+        <label>Start time<input type="time" th:field="*{startTime}" step="1" required>
+            <span class="field-error" th:errors="*{startTime}"></span></label>
+        <label>End time<input type="time" th:field="*{endTime}" step="1" required>
+            <span class="field-error" th:errors="*{endTime}"></span></label>
+        </div>
+        <label>Purpose <textarea th:field="*{purpose}" maxlength="500" rows="3" required></textarea>
+            <span class="field-error" th:errors="*{purpose}"></span></label>
+        <label>Expected attendees<input type="number" th:field="*{expectedAttendees}" min="1" required>
+            <span class="field-error" th:errors="*{expectedAttendees}"></span></label>
+        <button type="submit" th:disabled="${#lists.isEmpty(facilities)}">Submit request</button>
+    </form>
+    </section>
+    <script defer th:src="@{/js/booking.js}"></script>
+</main>
+<footer th:replace="~{layout/base :: footer}"></footer>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{layout/base :: head('List')}"></head>
+<body>
+<header th:replace="~{layout/base :: navbar}"></header>
+<main class="container">
+    <div th:replace="~{layout/base :: alerts}"></div>
+    <div class="page-heading"><h1>Find a facility</h1><p>Search campus spaces and check availability.</p></div>
+    <form class="panel filters" th:action="@{/facilities}" method="get">
+        <label>Search <input name="q" type="search" th:value="${q}" placeholder="Name or building"></label>
+        <label>Type <select name="type"><option value="">All types</option>
+            <option th:each="item : ${types}" th:value="${item}" th:text="${item.label}" th:selected="${item == type}"></option>
+        </select></label>
+        <label>Minimum capacity <input name="capacity" type="number" min="1" th:value="${capacity}"></label>
+        <label>Available on <input name="date" type="date" th:value="${date}"></label>
+        <label>From <input name="start" type="time" th:value="${start}"></label>
+        <label>Until <input name="end" type="time" th:value="${end}"></label>
+        <div class="actions"><button type="submit">Apply filters</button><a th:href="@{/facilities}">Reset</a></div>
+    </form>
+    <p class="empty" th:if="${#lists.isEmpty(facilities) and error == null}">No facilities match these filters.</p>
+    <div class="card-grid">
+        <article class="panel facility-card" th:each="f : ${facilities}">
+            <span class="facility-icon" aria-hidden="true" th:text="${f.type.icon}"></span>
+            <p class="eyebrow" th:text="${f.type.label}"></p>
+            <h2 th:text="${f.name}"></h2>
+            <p th:text="|${f.location} · Floor ${f.floor}|"></p>
+            <p th:text="|Capacity ${f.capacity}|"></p>
+            <a th:href="@{/facilities/{id}(id=${f.id})}">View schedule <span aria-hidden="true">→</span></a>
+        </article>
+    </div>
+</main>
+<footer th:replace="~{layout/base :: footer}"></footer>
+</body>
+</html>

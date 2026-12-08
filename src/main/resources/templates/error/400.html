@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{layout/base :: head('Invalid request')}"></head>
+<body>
+<header th:replace="~{layout/base :: navbar}"></header>
+<main class="container">
+    <div th:replace="~{layout/base :: alerts}"></div>
+    <section class="hero"><h1>Invalid request</h1><p>Check the information you entered and try again.</p>
+        <a class="button" th:href="@{/}">Back to Smart Campus</a></section>
+</main>
+<footer th:replace="~{layout/base :: footer}"></footer>
+</body>
+</html>

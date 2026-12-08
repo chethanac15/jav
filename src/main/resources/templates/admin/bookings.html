@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{layout/base :: head('Booking queue')}"></head>
+<body>
+<header th:replace="~{layout/base :: navbar}"></header>
+<main class="container">
+    <div th:replace="~{layout/base :: alerts}"></div>
+    <div class="page-heading"><h1>Booking queue</h1><p>Pending faculty requests appear first.</p></div>
+    <form class="panel filters" th:action="@{/admin/bookings}" method="get">
+        <label>Status <select name="status"><option value="">All statuses</option>
+            <option th:each="s : ${statuses}" th:value="${s}" th:text="${s}" th:selected="${s == status}"></option>
+        </select></label>
+        <label>Facility <select name="facilityId"><option value="">All facilities</option>
+            <option th:each="f : ${facilities}" th:value="${f.id}" th:text="${f.name}" th:selected="${f.id == facilityId}"></option>
+        </select></label>
+        <label>Date <input type="date" name="date" th:value="${date}"></label>
+        <label>Role <select name="role"><option value="">All roles</option>
+            <option value="STUDENT" th:selected="${role != null and role.name() == 'STUDENT'}">Student</option>
+            <option value="FACULTY" th:selected="${role != null and role.name() == 'FACULTY'}">Faculty</option>
+        </select></label>
+        <div class="actions"><button type="submit">Apply filters</button><a th:href="@{/admin/bookings}">Reset</a></div>
+    </form>
+    <p class="empty" th:if="${#lists.isEmpty(bookings)}">No bookings match these filters.</p>
+    <div class="table-wrap" th:unless="${#lists.isEmpty(bookings)}"><table>
+        <thead><tr><th>Requester</th><th>Facility and time</th><th>Purpose</th><th>Status</th><th>Review</th></tr></thead>
+        <tbody><tr th:each="b : ${bookings}">
+            <td><strong th:text="${b.user.fullName}"></strong><br><span th:text="${b.user.role}"></span></td>
+            <td><strong th:text="${b.facility.name}"></strong><br><span th:text="|${b.bookingDate} · ${b.startTime}–${b.endTime}|"></span></td>
+            <td><span th:text="${b.purpose}"></span><br><small th:text="|${b.expectedAttendees} attendees|"></small></td>
+            <td><span class="badge" th:classappend="${b.status.name()}" th:text="${b.status}"></span>
+                <p th:if="${b.rejectionReason}" th:text="${b.rejectionReason}"></p></td>
+            <td><form class="review-form" th:if="${b.status.name() == 'PENDING'}"
+                      th:action="@{/admin/bookings/{id}/review(id=${b.id})}" method="post">
+                <label>Rejection reason <input name="reason" maxlength="500" placeholder="Optional"></label>
+                <div class="actions"><button type="submit" name="approve" value="true">Approve</button>
+                    <button type="submit" class="secondary" name="approve" value="false">Reject</button></div>
+            </form></td>
+        </tr></tbody>
+    </table></div>
+</main>
+<footer th:replace="~{layout/base :: footer}"></footer>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{layout/base :: head('Sign in')}"></head>
+<body>
+<header th:replace="~{layout/base :: navbar}"></header>
+<main class="container">
+    <div th:replace="~{layout/base :: alerts}"></div>
+    <section class="auth-panel">
+        <div class="auth-intro">
+            <p class="eyebrow">Campus reservations</p>
+            <h1>Book a campus space</h1>
+            <p>Reserve classrooms, seminar halls, laboratories, auditoriums, and indoor sports facilities.</p>
+        </div>
+        <div class="panel auth-form">
+            <h2>Sign in</h2>
+            <p th:if="${param.error}" class="alert error" role="alert">Sign-in failed. Check your email and password.</p>
+            <p th:if="${param.logout}" class="alert success" role="status">You signed out.</p>
+            <form class="form-stack" th:action="@{/login}" method="post">
+                <label>Email <input name="username" type="email" autocomplete="username" required></label>
+                <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+                <button type="submit">Sign in</button>
+            </form>
+            <p>New here? <a th:href="@{/register}">Create an account</a></p>
+        </div>
+    </section>
+</main>
+<footer th:replace="~{layout/base :: footer}"></footer>
+</body>
+</html>

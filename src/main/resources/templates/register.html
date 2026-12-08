@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{layout/base :: head('Register')}"></head>
+<body>
+<header th:replace="~{layout/base :: navbar}"></header>
+<main class="container">
+    <div th:replace="~{layout/base :: alerts}"></div>
+    <section class="panel form-panel">
+    <h1>Create an account</h1>
+    <p>Register as a student or faculty member to request campus facilities.</p>
+    <form class="form-stack" th:action="@{/register}" th:object="${registration}" method="post">
+        <p class="alert error" role="alert" th:each="message : ${#fields.globalErrors()}" th:text="${message}"></p>
+        <label>Full name<input type="text" th:field="*{fullName}" autocomplete="name" maxlength="100" required>
+            <span class="field-error" th:errors="*{fullName}"></span></label>
+        <label>Email<input type="email" th:field="*{email}" autocomplete="email" maxlength="254" required>
+            <span class="field-error" th:errors="*{email}"></span></label>
+        <label>Password <input type="password" name="password" autocomplete="new-password" minlength="8" maxlength="72" required>
+            <span class="field-error" th:errors="*{password}"></span></label>
+        <label>Account type <select th:field="*{role}" required>
+            <option value="">Choose a role</option><option value="STUDENT">Student</option><option value="FACULTY">Faculty</option>
+        </select><span class="field-error" th:errors="*{role}"></span></label>
+        <label>Department<input type="text" th:field="*{department}" maxlength="100" required>
+            <span class="field-error" th:errors="*{department}"></span></label>
+        <label>Roll number or employee ID<input type="text" th:field="*{identifier}" maxlength="50" required>
+            <span class="field-error" th:errors="*{identifier}"></span></label>
+        <button type="submit">Create account</button>
+    </form>
+    <p>Already registered? <a th:href="@{/login}">Sign in</a></p>
+    </section>
+</main>
+<footer th:replace="~{layout/base :: footer}"></footer>
+</body>
+</html>

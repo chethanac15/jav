@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{layout/base :: head('Manage facilities')}"></head>
+<body>
+<header th:replace="~{layout/base :: navbar}"></header>
+<main class="container">
+    <div th:replace="~{layout/base :: alerts}"></div>
+    <div class="page-heading split"><h1>Manage facilities</h1><a class="button" th:href="@{/admin/facilities/new}">Add facility</a></div>
+    <div class="table-wrap"><table><thead><tr><th>Facility</th><th>Type</th><th>Capacity</th><th>Status</th><th>Actions</th></tr></thead>
+    <tbody><tr th:each="f : ${facilities}">
+        <td><a th:href="@{/facilities/{id}(id=${f.id})}" th:text="${f.name}"></a><br><span th:text="${f.location}"></span></td>
+        <td th:text="${f.type.label}"></td><td th:text="${f.capacity}"></td>
+        <td><span class="badge" th:classappend="${f.active ? 'APPROVED' : 'CANCELLED'}" th:text="${f.active ? 'Active' : 'Inactive'}"></span></td>
+        <td><div class="actions">
+            <a th:href="@{/admin/facilities/{id}/edit(id=${f.id})}">Edit</a>
+            <form th:if="${f.active}" th:action="@{/admin/facilities/{id}/deactivate(id=${f.id})}" method="post">
+                <button class="secondary" type="submit">Deactivate</button></form>
+        </div></td>
+    </tr></tbody></table></div>
+</main>
+<footer th:replace="~{layout/base :: footer}"></footer>
+</body>
+</html>
